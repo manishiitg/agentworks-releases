@@ -317,10 +317,11 @@ if [[ ! -x "$APP/tools/node-v$NODE_VERSION/bin/node" ]]; then
 fi
 as_app ln -sfn "$APP/tools/node-v$NODE_VERSION" "$APP/tools/node"
 
-say "Installing ffmpeg, Slack, Gmail and model-proxy tools"
+say "Installing ffmpeg, Slack, Gmail, GitHub CLI and model-proxy tools"
 as_app bash -c "command -v ffmpeg" >/dev/null 2>&1 || as_app env REMOTE_APP="$APP" python3 "$SRC/deploy/rootless-linux/install-ffmpeg.py"
 as_app bash "$SRC/agent_go/scripts/install-slack-cli.sh" "$APP/tools"
 as_app bash "$SRC/deploy/common/install-gog.sh" "$APP/tools"
+as_app bash "$SRC/deploy/common/install-gh.sh" "$APP/tools"
 as_app bash "$SRC/deploy/common/install-cli-proxy-api.sh" "$APP/tools"
 
 say "Installing coding CLIs (Claude Code, Codex, Cursor, Pi, Antigravity) and the agent browser"
