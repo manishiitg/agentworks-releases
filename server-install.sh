@@ -178,7 +178,6 @@ EXTRA_ENV=(
 )
 AGENT_EXTRA_ENV=(
   "TMPDIR=$APP/state/agent-tmp"
-  "TMUX_TMPDIR=/tmp"
 )
 CONF
 cat > "$CONFIG/runtime-config.js" <<'JS'
